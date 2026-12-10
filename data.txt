@@ -1,0 +1,5 @@
+{
+  name:"nanadan"
+  age:35,
+  vliiage:kulna
+}
