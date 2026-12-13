@@ -21,6 +21,11 @@ const authors = [
 ];
 
 app.use(express.json());
+
+app.use((reqs,res,next)=>{
+     console.log("middleware excuted");
+     next();
+})
 app.get("/data",(reqs,res)=>{
     
      res.send(data);
@@ -56,6 +61,10 @@ app.get("/author",(reqs,res)=>{
      const users=authors.filter((user)=> user.authorName===name);
      res.send(users);
 
+})
+
+app.get("/about",(reqs,res)=>{
+      res.send("about page");
 })
 app.listen(port,()=>{
   console.log(`server running on port ${port}`);
